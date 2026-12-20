@@ -10,6 +10,7 @@ export const IPC = {
   openLog: 'launcher:open-log',
   getVersion: 'launcher:get-version',
   isGameInstalled: 'launcher:is-game-installed',
+  openRepo: 'launcher:open-repo',
   gameLog: 'launcher:game-log',
   gameState: 'launcher:game-state'
 } as const
@@ -40,6 +41,7 @@ export interface LauncherApi {
   openLog: () => Promise<void>
   getVersion: () => Promise<string>
   isGameInstalled: () => Promise<boolean>
+  openRepo: () => Promise<void>
   onGameLog: (callback: (line: string) => void) => () => void
   onGameState: (callback: (status: GameStatus) => void) => () => void
 }

@@ -35,6 +35,7 @@
       "out/**/*"
     ],
     "electronDist": "node_modules/electron/dist",
+    "afterPack": "scripts/afterPack.js",
     "directories": {
       "output": "../dist",
       "buildResources": "assets"

@@ -15,6 +15,7 @@ declare global {
       openLog: () => Promise<void>
       getVersion: () => Promise<string>
       isGameInstalled: () => Promise<boolean>
+      openRepo: () => Promise<void>
       onGameState: (callback: (status: { state: GameState; pid: number | null }) => void) => () => void
     }
   }
@@ -96,6 +97,10 @@ function bindEvents(): void {
 
   el('install-tip-close').addEventListener('click', () => {
     el('install-tip').classList.add('hidden')
+  })
+
+  el('open-repo').addEventListener('click', () => {
+    window.launcher.openRepo()
   })
 
   el('browse-exe').addEventListener('click', async () => {

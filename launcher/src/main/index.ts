@@ -64,6 +64,7 @@ function registerIpc(): void {
   ipcMain.on(IPC.winClose, () => {
     mainWindow?.close()
   })
+  ipcMain.handle(IPC.openRepo, () => shell.openExternal('https://github.com/MakoStar/gcg-project'))
   ipcMain.handle(IPC.getVersion, () => app.getVersion())
   ipcMain.handle(IPC.isGameInstalled, () => {
     const config = loadConfig()
