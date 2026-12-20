@@ -9,7 +9,7 @@ const defaults: LauncherConfig = {
   unityExecutable: '',
   unityProject: '',
   fullscreen: true,
-  windowSize: '1280x720',
+  windowSize: '1920x1080',
   extraArgs: '-gcg-save-path'
 };
 
