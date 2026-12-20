@@ -56,6 +56,22 @@
         </div>
 
         <div class="setting-item">
+          <div class="setting-icon yellow"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <div class="setting-content">
+            <div class="setting-title">游戏窗口大小</div>
+            <div class="setting-desc">启动游戏时生效 全屏模式下为渲染分辨率</div>
+            <div class="path-row">
+              <select id="cfg-window-size" class="size-select">
+                <option value="1280x720">1280 x 720</option>
+                <option value="1600x900">1600 x 900</option>
+                <option value="1920x1080">1920 x 1080</option>
+                <option value="2560x1440">2560 x 1440</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-item">
           <div class="setting-icon yellow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
           <div class="setting-content">
             <div class="setting-title">关闭启动器时</div>
@@ -83,22 +99,6 @@
             <div class="path-row">
               <input id="cfg-exe" type="text" placeholder="选择游戏安装文件夹" spellcheck="false" autocomplete="off" />
               <button id="browse-exe" class="path-btn">浏览</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="setting-item">
-          <div class="setting-icon yellow"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
-          <div class="setting-content">
-            <div class="setting-title">游戏窗口大小</div>
-            <div class="setting-desc">启动游戏时生效 全屏模式下为渲染分辨率</div>
-            <div class="path-row">
-              <select id="cfg-window-size" class="size-select">
-                <option value="1280x720">1280 x 720</option>
-                <option value="1600x900">1600 x 900</option>
-                <option value="1920x1080">1920 x 1080</option>
-                <option value="2560x1440">2560 x 1440</option>
-              </select>
             </div>
           </div>
         </div>
