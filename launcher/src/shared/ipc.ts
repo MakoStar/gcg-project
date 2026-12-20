@@ -13,35 +13,35 @@ export const IPC = {
   openRepo: 'launcher:open-repo',
   gameLog: 'launcher:game-log',
   gameState: 'launcher:game-state'
-} as const
+} as const;
 
-export type GameState = 'stopped' | 'starting' | 'running' | 'stopping'
+export type GameState = 'stopped' | 'starting' | 'running' | 'stopping';
 
 export interface LauncherConfig {
-  unityExecutable: string
-  unityProject: string
-  fullscreen: boolean
-  extraArgs: string
+  unityExecutable: string;
+  unityProject: string;
+  fullscreen: boolean;
+  extraArgs: string;
 }
 
 export interface GameStatus {
-  state: GameState
-  pid: number | null
+  state: GameState;
+  pid: number | null;
 }
 
 export interface LauncherApi {
-  getStatus: () => Promise<GameStatus>
-  startGame: () => Promise<void>
-  stopGame: () => Promise<void>
-  getConfig: () => Promise<LauncherConfig>
-  setConfig: (config: LauncherConfig) => Promise<void>
-  selectUnityPath: () => Promise<string | null>
-  winMinimize: () => void
-  winClose: () => void
-  openLog: () => Promise<void>
-  getVersion: () => Promise<string>
-  isGameInstalled: () => Promise<boolean>
-  openRepo: () => Promise<void>
-  onGameLog: (callback: (line: string) => void) => () => void
-  onGameState: (callback: (status: GameStatus) => void) => () => void
+  getStatus: () => Promise<GameStatus>;
+  startGame: () => Promise<void>;
+  stopGame: () => Promise<void>;
+  getConfig: () => Promise<LauncherConfig>;
+  setConfig: (config: LauncherConfig) => Promise<void>;
+  selectUnityPath: () => Promise<string | null>;
+  winMinimize: () => void;
+  winClose: () => void;
+  openLog: () => Promise<void>;
+  getVersion: () => Promise<string>;
+  isGameInstalled: () => Promise<boolean>;
+  openRepo: () => Promise<void>;
+  onGameLog: (callback: (line: string) => void) => () => void;
+  onGameState: (callback: (status: GameStatus) => void) => () => void;
 }

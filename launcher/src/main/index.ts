@@ -1,14 +1,14 @@
-import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron'
-import { existsSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { IPC } from '../shared/ipc'
-import { onMessage, startBridge, stopBridge } from './bridge'
-import { loadConfig, saveConfig } from './config'
-import { getStatus, onLog, onState, startGame, stopGame } from './game'
-import { info } from './logger'
-import { playerLogPath } from './paths'
+import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
+import { existsSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { IPC } from '../shared/ipc';
+import { onMessage, startBridge, stopBridge } from './bridge';
+import { loadConfig, saveConfig } from './config';
+import { getStatus, onLog, onState, startGame, stopGame } from './game';
+import { info } from './logger';
+import { playerLogPath } from './paths';
 
-let mainWindow: BrowserWindow | null = null
+let mainWindow: BrowserWindow | null = null;
 
 /** 创建主窗口 */
 function createWindow(): void {
@@ -26,88 +26,88 @@ function createWindow(): void {
       contextIsolation: true,
       nodeIntegration: false
     }
-  })
+  });
 
   if (process.env['ELECTRON_RENDERER_URL']) {
-    mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL'])
+    mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL']);
   } else {
-    mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
+    mainWindow.loadFile(join(__dirname, '../renderer/index.html'));
   }
 
   mainWindow.on('closed', () => {
-    mainWindow = null
-  })
-  info('window', 'created')
+    mainWindow = null;
+  });
+  info('window', 'created');
 }
 
 /** 注册 IPC 处理器 */
 function registerIpc(): void {
-  ipcMain.handle(IPC.getStatus, () => getStatus())
+  ipcMain.handle(IPC.getStatus, () => getStatus());
   ipcMain.handle(IPC.startGame, () => {
-    startGame(loadConfig())
-  })
-  ipcMain.handle(IPC.stopGame, () => stopGame())
-  ipcMain.handle(IPC.getConfig, () => loadConfig())
+    startGame(loadConfig());
+  });
+  ipcMain.handle(IPC.stopGame, () => stopGame());
+  ipcMain.handle(IPC.getConfig, () => loadConfig());
   ipcMain.handle(IPC.setConfig, (_event, config) => {
-    saveConfig(config)
-  })
+    saveConfig(config);
+  });
   ipcMain.handle(IPC.selectUnityPath, async () => {
     const result = await dialog.showOpenDialog({
       properties: ['openFile'],
       filters: [{ name: 'Executable', extensions: ['exe'] }]
-    })
-    return result.canceled ? null : result.filePaths[0] ?? null
-  })
+    });
+    return result.canceled ? null : (result.filePaths[0] ?? null);
+  });
   ipcMain.on(IPC.winMinimize, () => {
-    mainWindow?.minimize()
-  })
+    mainWindow?.minimize();
+  });
   ipcMain.on(IPC.winClose, () => {
-    mainWindow?.close()
-  })
-  ipcMain.handle(IPC.openRepo, () => shell.openExternal('https://github.com/MakoStar/gcg-project'))
-  ipcMain.handle(IPC.getVersion, () => app.getVersion())
+    mainWindow?.close();
+  });
+  ipcMain.handle(IPC.openRepo, () => shell.openExternal('https://github.com/MakoStar/gcg-project'));
+  ipcMain.handle(IPC.getVersion, () => app.getVersion());
   ipcMain.handle(IPC.isGameInstalled, () => {
-    const config = loadConfig()
-    return Boolean(config.unityExecutable) && existsSync(config.unityExecutable)
-  })
+    const config = loadConfig();
+    return Boolean(config.unityExecutable) && existsSync(config.unityExecutable);
+  });
   ipcMain.handle(IPC.openLog, async () => {
-    const file = playerLogPath()
+    const file = playerLogPath();
     if (!existsSync(file)) {
-      writeFileSync(file, '')
+      writeFileSync(file, '');
     }
-    const result = await shell.openPath(file)
+    const result = await shell.openPath(file);
     if (result) {
-      info('log', `open failed - ${result}`)
+      info('log', `open failed - ${result}`);
     }
-  })
+  });
 
   onState((status) => {
-    mainWindow?.webContents.send(IPC.gameState, status)
-  })
+    mainWindow?.webContents.send(IPC.gameState, status);
+  });
   onLog((line) => {
-    mainWindow?.webContents.send(IPC.gameLog, line)
-  })
+    mainWindow?.webContents.send(IPC.gameLog, line);
+  });
   onMessage((line) => {
-    mainWindow?.webContents.send(IPC.gameLog, `game: ${line}`)
-  })
+    mainWindow?.webContents.send(IPC.gameLog, `game: ${line}`);
+  });
 }
 
 app.whenReady().then(() => {
-  registerIpc()
-  startBridge()
-  createWindow()
-  info('app', 'ready')
-})
+  registerIpc();
+  startBridge();
+  createWindow();
+  info('app', 'ready');
+});
 
 app.on('window-all-closed', () => {
-  stopGame()
-  stopBridge()
-  app.quit()
-})
+  stopGame();
+  stopBridge();
+  app.quit();
+});
 
 app.on('web-contents-created', (_event, contents) => {
   contents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url)
-    return { action: 'deny' }
-  })
-})
+    shell.openExternal(url);
+    return { action: 'deny' };
+  });
+});

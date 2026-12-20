@@ -14,7 +14,8 @@
     "build": "electron-vite build",
     "dist": "electron-vite build && electron-builder --win --x64",
     "preview": "electron-vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json"
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "format": "prettier --write \"src/**/*.ts\" electron.vite.config.ts"
   },
   "dependencies": {},
   "devDependencies": {
@@ -24,6 +25,7 @@
     "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
     "esbuild": "0.28.2",
+    "prettier": "3.10.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
   },

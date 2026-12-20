@@ -1,5 +1,5 @@
-import { defineConfig } from 'electron-vite'
-import { resolve } from 'node:path'
+import { defineConfig } from 'electron-vite';
+import { resolve } from 'node:path';
 
 const minify = {
   minify: 'esbuild' as const,
@@ -9,7 +9,7 @@ const minify = {
     minifySyntax: true,
     minifyWhitespace: true
   }
-}
+};
 
 export default defineConfig({
   main: {
@@ -37,4 +37,4 @@ export default defineConfig({
       ...minify
     }
   }
-})
+});
