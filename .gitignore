@@ -1,0 +1,12 @@
+# node
+node_modules
+out
+dist
+*.tsbuildinfo
+
+# electron
+*.log
+
+# excluded
+tests
+docs

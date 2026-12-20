@@ -1,0 +1,64 @@
+{
+  "name": "gcg2-launcher",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "双生世界启动器",
+  "author": "MakoStar",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@swc/core": "^1.16.31",
+    "@types/node": "^22.10.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "build": {
+    "appId": "com.gcg2.launcher",
+    "productName": "GCG_Launcher",
+    "artifactName": "GCG_Launcher.exe",
+    "files": [
+      "out/**/*"
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "../dist",
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "双生世界",
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": false
+    },
+    "copyright": "Copyright (C) 2026 MakoStar"
+  }
+}
