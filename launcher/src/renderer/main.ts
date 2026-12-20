@@ -14,6 +14,7 @@ declare global {
       winClose: () => void
       openLog: () => Promise<void>
       getVersion: () => Promise<string>
+      isGameInstalled: () => Promise<boolean>
       onGameState: (callback: (status: { state: GameState; pid: number | null }) => void) => () => void
     }
   }
@@ -26,6 +27,8 @@ const stateText: Record<GameState, string> = {
   stopping: '游戏停止中'
 }
 
+let gameInstalled = false
+
 /** 按 id 获取元素 */
 function el<T extends HTMLElement>(id: string): T {
   return document.getElementById(id) as T
@@ -33,10 +36,10 @@ function el<T extends HTMLElement>(id: string): T {
 
 /** 更新游戏状态显示 */
 function renderState(state: GameState): void {
-  el('state-text').textContent = stateText[state]
+  el('state-text').textContent = gameInstalled ? stateText[state] : '游戏未安装'
   const btn = el<HTMLButtonElement>('play-btn')
-  btn.textContent = state === 'stopped' ? '开始游戏' : '停止游戏'
-  btn.disabled = state === 'starting' || state === 'stopping'
+  btn.textContent = !gameInstalled ? '安装游戏' : state === 'stopped' ? '开始游戏' : '停止游戏'
+  btn.disabled = gameInstalled && (state === 'starting' || state === 'stopping')
 }
 
 /** 加载配置到表单 */
@@ -79,12 +82,20 @@ function bindEvents(): void {
   el('settings-close').addEventListener('click', closeSettings)
 
   el('play-btn').addEventListener('click', async () => {
+    if (!gameInstalled) {
+      el('install-tip').classList.remove('hidden')
+      return
+    }
     const status = await window.launcher.getStatus()
     if (status.state === 'stopped') {
       await window.launcher.startGame()
     } else {
       await window.launcher.stopGame()
     }
+  })
+
+  el('install-tip-close').addEventListener('click', () => {
+    el('install-tip').classList.add('hidden')
   })
 
   el('browse-exe').addEventListener('click', async () => {
@@ -126,6 +137,7 @@ async function init(): Promise<void> {
   bindPush()
   await fillVersion()
   await fillConfig()
+  gameInstalled = await window.launcher.isGameInstalled()
   const status = await window.launcher.getStatus()
   renderState(status.state)
 }

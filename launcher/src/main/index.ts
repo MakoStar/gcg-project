@@ -65,6 +65,10 @@ function registerIpc(): void {
     mainWindow?.close()
   })
   ipcMain.handle(IPC.getVersion, () => app.getVersion())
+  ipcMain.handle(IPC.isGameInstalled, () => {
+    const config = loadConfig()
+    return Boolean(config.unityExecutable) && existsSync(config.unityExecutable)
+  })
   ipcMain.handle(IPC.openLog, async () => {
     const file = playerLogPath()
     if (!existsSync(file)) {

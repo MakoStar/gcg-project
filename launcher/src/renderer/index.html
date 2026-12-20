@@ -81,7 +81,7 @@
             <div class="setting-title">游戏启动路径</div>
             <div class="setting-desc">自动探测 可手动选择 exe</div>
             <div class="path-row">
-              <input id="cfg-exe" type="text" placeholder="选择游戏 exe" />
+              <input id="cfg-exe" type="text" placeholder="选择游戏 exe" spellcheck="false" autocomplete="off" />
               <button id="browse-exe" class="path-btn">浏览</button>
             </div>
           </div>
@@ -105,6 +105,15 @@
         </div>
       </div>
       <div class="settings-foot">启动器版本 <span id="ver-foot">0.1.0-alpha.1</span> <span id="save-hint"></span></div>
+    </div>
+
+    <div id="install-tip" class="install-tip hidden">
+      <div class="tip-card">
+        <h3>安装游戏</h3>
+        <p>游戏本体安装功能开发中。</p>
+        <p class="tip-sub">请将 GCG_Client 文件夹放置在启动器安装目录的上一级，启动器会自动检测 GirlCafeGun2.exe。</p>
+        <button id="install-tip-close" class="big-btn primary">知道了</button>
+      </div>
     </div>
 
     <script type="module" src="./main.ts"></script>

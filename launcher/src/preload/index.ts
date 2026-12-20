@@ -12,6 +12,7 @@ const api: LauncherApi = {
   winClose: () => ipcRenderer.send(IPC.winClose),
   openLog: () => ipcRenderer.invoke(IPC.openLog),
   getVersion: () => ipcRenderer.invoke(IPC.getVersion),
+  isGameInstalled: () => ipcRenderer.invoke(IPC.isGameInstalled),
   onGameLog: (callback) => {
     const handler = (_event: Electron.IpcRendererEvent, line: string) => callback(line)
     ipcRenderer.on(IPC.gameLog, handler)
