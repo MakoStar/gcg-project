@@ -51,7 +51,7 @@ async function fillConfig(): Promise<void> {
   const config = await window.launcher.getConfig();
   el<HTMLInputElement>('cfg-exe').value = config.gameDir;
   const select = el<HTMLSelectElement>('cfg-window-size');
-  select.value = config.windowSize ?? '1920x1080';
+  select.value = config.windowSize ?? 'fullscreen';
 }
 
 /** 从表单收集配置 */
