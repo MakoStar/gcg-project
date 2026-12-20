@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/sc_launcher.png" alt="双生视界启动器" width="900">
+</p>
+
 ## 免责声明
 
 本游戏的原始资产由西山居（世游）所有，相关版权均归其合法所有者享有。

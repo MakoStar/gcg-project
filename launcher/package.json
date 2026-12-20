@@ -2,7 +2,7 @@
   "name": "gcg2-launcher",
   "version": "0.1.0-alpha.1",
   "private": true,
-  "description": "双生世界启动器",
+  "description": "双生视界启动器",
   "author": "MakoStar",
   "license": "AGPL-3.0-or-later",
   "engines": {
@@ -59,7 +59,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "双生世界",
+      "shortcutName": "双生视界",
       "deleteAppDataOnUninstall": false,
       "differentialPackage": false
     },
