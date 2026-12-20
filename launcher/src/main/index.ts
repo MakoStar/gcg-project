@@ -6,7 +6,7 @@ import { onMessage, startBridge, stopBridge } from './bridge';
 import { loadConfig, saveConfig } from './config';
 import { getStatus, onLog, onState, startGame, stopGame } from './game';
 import { info } from './logger';
-import { playerLogPath } from './paths';
+import { GAME_EXE, playerLogPath } from './paths';
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -58,6 +58,12 @@ function registerIpc(): void {
     });
     return result.canceled ? null : (result.filePaths[0] ?? null);
   });
+  ipcMain.handle(IPC.selectGameDir, async () => {
+    const result = await dialog.showOpenDialog({
+      properties: ['openDirectory']
+    });
+    return result.canceled ? null : (result.filePaths[0] ?? null);
+  });
   ipcMain.on(IPC.winMinimize, () => {
     mainWindow?.minimize();
   });
@@ -68,7 +74,8 @@ function registerIpc(): void {
   ipcMain.handle(IPC.getVersion, () => app.getVersion());
   ipcMain.handle(IPC.isGameInstalled, () => {
     const config = loadConfig();
-    return Boolean(config.unityExecutable) && existsSync(config.unityExecutable);
+    const exe = config.gameDir ? join(config.gameDir, GAME_EXE) : config.unityExecutable;
+    return Boolean(exe) && existsSync(exe);
   });
   ipcMain.handle(IPC.openLog, async () => {
     const file = playerLogPath();

@@ -5,6 +5,7 @@ export const IPC = {
   getConfig: 'launcher:get-config',
   setConfig: 'launcher:set-config',
   selectUnityPath: 'launcher:select-unity-path',
+  selectGameDir: 'launcher:select-game-dir',
   winMinimize: 'launcher:win-minimize',
   winClose: 'launcher:win-close',
   openLog: 'launcher:open-log',
@@ -18,9 +19,11 @@ export const IPC = {
 export type GameState = 'stopped' | 'starting' | 'running' | 'stopping';
 
 export interface LauncherConfig {
+  gameDir: string;
   unityExecutable: string;
   unityProject: string;
   fullscreen: boolean;
+  windowSize: string;
   extraArgs: string;
 }
 
@@ -36,6 +39,7 @@ export interface LauncherApi {
   getConfig: () => Promise<LauncherConfig>;
   setConfig: (config: LauncherConfig) => Promise<void>;
   selectUnityPath: () => Promise<string | null>;
+  selectGameDir: () => Promise<string | null>;
   winMinimize: () => void;
   winClose: () => void;
   openLog: () => Promise<void>;

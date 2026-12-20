@@ -376,6 +376,25 @@ body {
   border-color: #f2a900;
 }
 
+.size-select {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #333;
+  background: #fff;
+  color-scheme: light;
+  outline: none;
+  cursor: pointer;
+}
+
+.size-select:focus {
+  border-color: #f2a900;
+}
+
 .path-btn {
   height: 34px;
   padding: 0 14px;

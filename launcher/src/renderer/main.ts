@@ -10,6 +10,7 @@ declare global {
       getConfig: () => Promise<LauncherConfig>;
       setConfig: (config: LauncherConfig) => Promise<void>;
       selectUnityPath: () => Promise<string | null>;
+      selectGameDir: () => Promise<string | null>;
       winMinimize: () => void;
       winClose: () => void;
       openLog: () => Promise<void>;
@@ -48,16 +49,20 @@ function renderState(state: GameState): void {
 /** 加载配置到表单 */
 async function fillConfig(): Promise<void> {
   const config = await window.launcher.getConfig();
-  el<HTMLInputElement>('cfg-exe').value = config.unityExecutable;
+  el<HTMLInputElement>('cfg-exe').value = config.gameDir;
+  const select = el<HTMLSelectElement>('cfg-window-size');
+  select.value = config.windowSize ?? '1280x720';
 }
 
 /** 从表单收集配置 */
 function readConfig(): LauncherConfig {
   return {
-    unityExecutable: el<HTMLInputElement>('cfg-exe').value.trim(),
+    gameDir: el<HTMLInputElement>('cfg-exe').value.trim(),
+    unityExecutable: '',
     unityProject: '',
     extraArgs: '-gcg-save-path',
-    fullscreen: true
+    fullscreen: true,
+    windowSize: el<HTMLSelectElement>('cfg-window-size').value
   };
 }
 
@@ -106,12 +111,15 @@ function bindEvents(): void {
   });
 
   el('browse-exe').addEventListener('click', async () => {
-    const path = await window.launcher.selectUnityPath();
+    const path = await window.launcher.selectGameDir();
     if (path) el<HTMLInputElement>('cfg-exe').value = path;
   });
 
   el('save-btn').addEventListener('click', async () => {
     await window.launcher.setConfig(readConfig());
+    gameInstalled = await window.launcher.isGameInstalled();
+    const status = await window.launcher.getStatus();
+    renderState(status.state);
     const hint = el('save-hint');
     hint.textContent = '已保存';
     setTimeout(() => {

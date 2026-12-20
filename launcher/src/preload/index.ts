@@ -8,6 +8,7 @@ const api: LauncherApi = {
   getConfig: () => ipcRenderer.invoke(IPC.getConfig),
   setConfig: (config) => ipcRenderer.invoke(IPC.setConfig, config),
   selectUnityPath: () => ipcRenderer.invoke(IPC.selectUnityPath),
+  selectGameDir: () => ipcRenderer.invoke(IPC.selectGameDir),
   winMinimize: () => ipcRenderer.send(IPC.winMinimize),
   winClose: () => ipcRenderer.send(IPC.winClose),
   openLog: () => ipcRenderer.invoke(IPC.openLog),

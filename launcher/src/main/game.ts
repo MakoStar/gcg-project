@@ -32,6 +32,16 @@ function buildArgs(config: LauncherConfig): string[] {
   if (config.fullscreen) {
     args.push('-fullscreen');
   }
+  if (config.windowSize) {
+    const parts = config.windowSize.split('x');
+    if (parts.length === 2) {
+      const width = Number(parts[0]);
+      const height = Number(parts[1]);
+      if (width > 0 && height > 0) {
+        args.push('-screen-width', String(width), '-screen-height', String(height));
+      }
+    }
+  }
   if (config.extraArgs) {
     args.push(...config.extraArgs.split(/\s+/).filter(Boolean));
   }

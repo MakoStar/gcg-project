@@ -1,13 +1,15 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import type { LauncherConfig } from '../shared/ipc';
 import { info, warn } from './logger';
-import { configPath, findGameExe } from './paths';
+import { configPath, findGameExe, GAME_EXE } from './paths';
 
 const defaults: LauncherConfig = {
+  gameDir: '',
   unityExecutable: '',
   unityProject: '',
   fullscreen: true,
+  windowSize: '1280x720',
   extraArgs: '-gcg-save-path'
 };
 
@@ -38,6 +40,10 @@ export function loadConfig(): LauncherConfig {
   if (!config.unityExecutable) {
     config.unityExecutable = detectGame();
   }
+  if (!config.gameDir && config.unityExecutable) {
+    const exe = config.unityExecutable;
+    config.gameDir = exe.endsWith(GAME_EXE) ? dirname(exe) : exe;
+  }
   return config;
 }
 
@@ -45,6 +51,9 @@ export function loadConfig(): LauncherConfig {
 export function saveConfig(config: LauncherConfig): void {
   const file = configPath();
   mkdirSync(dirname(file), { recursive: true });
+  if (config.gameDir) {
+    config.unityExecutable = join(config.gameDir, GAME_EXE);
+  }
   writeFileSync(file, JSON.stringify(config, null, 2), 'utf-8');
   info('config', 'saved');
 }

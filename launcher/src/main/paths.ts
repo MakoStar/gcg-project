@@ -49,5 +49,5 @@ export function cacheDir(): string {
 
 /** 获取配置文件路径 */
 export function configPath(): string {
-  return join(cacheDir(), 'config.json');
+  return join(installDir(), 'launcher.config.json');
 }
