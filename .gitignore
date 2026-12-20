@@ -6,6 +6,7 @@ dist
 
 # electron
 *.log
+launcher.config.json
 
 # excluded
 tests

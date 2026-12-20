@@ -96,6 +96,7 @@ function bindEvents(): void {
     }
     const status = await window.launcher.getStatus();
     if (status.state === 'stopped') {
+      await window.launcher.setConfig(readConfig());
       await window.launcher.startGame();
     } else {
       await window.launcher.stopGame();

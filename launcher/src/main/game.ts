@@ -30,7 +30,7 @@ function buildArgs(config: LauncherConfig): string[] {
     args.push('-projectpath', config.unityProject);
   }
   if (config.windowSize === 'fullscreen') {
-    args.push('-fullscreen');
+    args.push('-screen-fullscreen', '1');
   } else if (config.windowSize) {
     const parts = config.windowSize.split('x');
     if (parts.length === 2) {
