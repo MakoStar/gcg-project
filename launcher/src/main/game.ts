@@ -29,7 +29,9 @@ function buildArgs(config: LauncherConfig): string[] {
   if (config.unityProject) {
     args.push('-projectpath', config.unityProject);
   }
-  if (config.windowSize) {
+  if (config.windowSize === 'fullscreen') {
+    args.push('-fullscreen');
+  } else if (config.windowSize) {
     const parts = config.windowSize.split('x');
     if (parts.length === 2) {
       const width = Number(parts[0]);
